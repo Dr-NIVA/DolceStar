@@ -127,8 +127,9 @@ namespace DolceStar.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CP")
-                        .HasColumnType("int");
+                    b.Property<string>("CP")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Cellphone")
                         .IsRequired()
@@ -214,6 +215,26 @@ namespace DolceStar.Migrations
                     b.ToTable("Expenses");
                 });
 
+            modelBuilder.Entity("DolceStar.Domain.License", b =>
+                {
+                    b.Property<string>("LicenseId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ClientId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpirationDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("LicenseId");
+
+                    b.ToTable("Licenses");
+                });
+
             modelBuilder.Entity("DolceStar.Domain.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -266,9 +287,8 @@ namespace DolceStar.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Color")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Color")
+                        .HasColumnType("int");
 
                     b.Property<bool>("Deleted")
                         .HasColumnType("bit");
@@ -282,6 +302,9 @@ namespace DolceStar.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Pos")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -433,6 +456,10 @@ namespace DolceStar.Migrations
                     b.Property<bool>("Admin")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Cellphone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("Deleted")
                         .HasColumnType("bit");
 
@@ -447,6 +474,10 @@ namespace DolceStar.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("References")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

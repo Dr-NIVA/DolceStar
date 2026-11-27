@@ -32,11 +32,11 @@
             pbLogo = new PictureBox();
             tableLayoutPanel1 = new TableLayoutPanel();
             panel1 = new Panel();
-            label1 = new Label();
-            txtUsername = new TextBox();
+            btnAcept = new Button();
             txtPassword = new TextBox();
             label2 = new Label();
-            btnAcept = new Button();
+            txtUsername = new TextBox();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)pbLogo).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
@@ -51,7 +51,7 @@
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(816, 72);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "INICIAR SESION";
+            lblTitle.Text = "INICIAR SESIÓN";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pbLogo
@@ -96,45 +96,6 @@
             panel1.Size = new Size(402, 217);
             panel1.TabIndex = 2;
             // 
-            // label1
-            // 
-            label1.BackColor = Color.Khaki;
-            label1.Font = new Font("Arial Rounded MT Bold", 15.75F);
-            label1.Location = new Point(20, 23);
-            label1.Name = "label1";
-            label1.Size = new Size(157, 35);
-            label1.TabIndex = 0;
-            label1.Text = "Ususario:";
-            label1.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // txtUsername
-            // 
-            txtUsername.Font = new Font("Arial Rounded MT Bold", 15.75F);
-            txtUsername.Location = new Point(194, 25);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(193, 32);
-            txtUsername.TabIndex = 1;
-            // 
-            // txtPassword
-            // 
-            txtPassword.Font = new Font("Arial Rounded MT Bold", 15.75F);
-            txtPassword.Location = new Point(194, 79);
-            txtPassword.Name = "txtPassword";
-            txtPassword.PasswordChar = '*';
-            txtPassword.Size = new Size(193, 32);
-            txtPassword.TabIndex = 3;
-            // 
-            // label2
-            // 
-            label2.BackColor = Color.Khaki;
-            label2.Font = new Font("Arial Rounded MT Bold", 15.75F);
-            label2.Location = new Point(20, 77);
-            label2.Name = "label2";
-            label2.Size = new Size(157, 35);
-            label2.TabIndex = 2;
-            label2.Text = "Contraseña:";
-            label2.TextAlign = ContentAlignment.MiddleRight;
-            // 
             // btnAcept
             // 
             btnAcept.FlatAppearance.BorderColor = Color.GreenYellow;
@@ -149,6 +110,47 @@
             btnAcept.UseVisualStyleBackColor = true;
             btnAcept.Click += btnAcept_Click;
             // 
+            // txtPassword
+            // 
+            txtPassword.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            txtPassword.Location = new Point(194, 79);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PasswordChar = '*';
+            txtPassword.Size = new Size(193, 32);
+            txtPassword.TabIndex = 3;
+            txtPassword.KeyPress += txtPassword_KeyPress;
+            // 
+            // label2
+            // 
+            label2.BackColor = Color.Khaki;
+            label2.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            label2.Location = new Point(20, 77);
+            label2.Name = "label2";
+            label2.Size = new Size(157, 35);
+            label2.TabIndex = 2;
+            label2.Text = "Contraseña:";
+            label2.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // txtUsername
+            // 
+            txtUsername.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            txtUsername.Location = new Point(194, 25);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(193, 32);
+            txtUsername.TabIndex = 1;
+            txtUsername.KeyPress += txtUsername_KeyPress;
+            // 
+            // label1
+            // 
+            label1.BackColor = Color.Khaki;
+            label1.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            label1.Location = new Point(20, 23);
+            label1.Name = "label1";
+            label1.Size = new Size(157, 35);
+            label1.TabIndex = 0;
+            label1.Text = "Ususario:";
+            label1.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -162,6 +164,7 @@
             Name = "Login";
             ShowIcon = false;
             StartPosition = FormStartPosition.CenterScreen;
+            Load += Login_Load;
             ((System.ComponentModel.ISupportInitialize)pbLogo).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
             panel1.ResumeLayout(false);

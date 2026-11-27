@@ -12,7 +12,7 @@ namespace DolceStar.Infrastructure.Services
             _dbContext = new DolceStarDbContext();
         }
 
-        public async Task<int> CreateUserAsync(User user)
+        public async Task<int> CreateAsync(User user)
         {
             try
             {
@@ -41,7 +41,7 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
-        public async Task<User> UserLogInAsync(string username, string password)
+        public async Task<User> LogInAsync(string username, string password)
         {
             try
             {
@@ -62,7 +62,7 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
-        public async Task<User> GetUserByIdAsync(int id)
+        public async Task<User> GetByIdAsync(int id)
         {
             try
             {
@@ -81,7 +81,7 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
-        public async Task<List<User>> GetAllUsersAsync()
+        public async Task<List<User>> GetAllAsync()
         {
             try
             {
@@ -94,7 +94,7 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
-        public async Task<int> DeleteUserAsync(int id, int userId)
+        public async Task<int> DeleteAsync(int id, int userId)
         {
             try
             {
@@ -118,7 +118,7 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
-        public async Task<int> UpdateUserAsync(User user)
+        public async Task<int> UpdateAsync(User user)
         {
             try
             {
@@ -146,6 +146,42 @@ namespace DolceStar.Infrastructure.Services
             catch (Exception ex)
             {
                 return -1;
+            }
+        }
+
+        public async Task<int> ActiveAsync(int userId, int adminId)
+        {
+            try
+            {
+                var existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == userId);
+                if (existingUser == null)
+                {
+                    return -2;
+                }
+
+                existingUser.DeletedAt = DateTime.Now;
+                existingUser.Deleted = false;
+                existingUser.DeletedBy = adminId;
+
+                _dbContext.Users.Update(existingUser);
+                await _dbContext.SaveChangesAsync();
+                return 1;
+            }
+            catch (Exception ex)
+            {
+                return -1;
+            }
+        }
+
+        public async Task<bool> ExistAsync()
+        {
+            try
+            {
+                return await _dbContext.Users.AnyAsync();
+            }
+            catch (Exception ex)
+            {
+                return false;
             }
         }
     }

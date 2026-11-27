@@ -43,6 +43,18 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
+        public async Task<bool> ExistAsync()
+        {
+            try
+            {
+                return await _dbContext.Configuration.AnyAsync();
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
         public async Task<int> UpdateAsync(Configuration configuration)
         {
             try

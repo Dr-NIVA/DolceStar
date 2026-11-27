@@ -39,7 +39,7 @@ namespace DolceStar.ApplicationViews.Users
             if (_checkAdmin)
             {
                 //check admin
-                var user = await userQuery.UserLogInAsync(txtUsername.Text, txtPassword.Text);
+                var user = await userQuery.LogInAsync(txtUsername.Text, txtPassword.Text);
                 if (user == null)
                 {
                     MessageBox.Show("Conexión fallida, verifique su conexión a internet o contacte al administrador.", "Error de Conexión", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -64,7 +64,7 @@ namespace DolceStar.ApplicationViews.Users
             else
             {
                 //login only
-                var user = await userQuery.UserLogInAsync(txtUsername.Text, txtPassword.Text);
+                var user = await userQuery.LogInAsync(txtUsername.Text, txtPassword.Text);
                 if (user == null)
                 {
                     MessageBox.Show("Conexión fallida, verifique su conexión a internet o contacte al administrador.", "Error de Conexión", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -79,6 +79,30 @@ namespace DolceStar.ApplicationViews.Users
                 UserId = user.Id;
                 DialogResult = DialogResult.OK;
                 Close();
+            }
+        }
+
+        private async void Login_Load(object sender, EventArgs e)
+        {
+            var useConfig = new ConfigurationService();
+            var config = await useConfig.GetAsync();
+            var img = new DolceFramesService().GetDolceImg(config.Logo);
+            pbLogo.Image = img;
+        }
+
+        private void txtUsername_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == '\r')
+            {
+                txtPassword.Focus();
+            }
+        }
+
+        private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if(e.KeyChar == '\r')
+            {
+                btnAcept.PerformClick();
             }
         }
     }

@@ -50,7 +50,7 @@ namespace DolceStar.Infrastructure.Services
         {
             try
             {
-                return await _dbContext.ProductCategories.FindAsync(id);
+                return await _dbContext.ProductCategories.FirstOrDefaultAsync(x => x.Id == id && !x.Deleted);
             }
             catch (Exception ex)
             {
@@ -58,7 +58,7 @@ namespace DolceStar.Infrastructure.Services
                 {
                     Id = -1,
                     Name = "Error",
-                    Color = "Red"
+                    Color = 0
                 };
                 return category;
             }
@@ -149,6 +149,18 @@ namespace DolceStar.Infrastructure.Services
             }
         }
 
+        public async Task<List<Product>> GetProductsByCategoryIdAsync(int categoryId)
+        {
+            try
+            {
+                return await _dbContext.Products.Where(x => x.ProductCategoryId == categoryId).ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public async Task<Product> GetProductByIdAsync(int id)
         {
             try
@@ -209,6 +221,7 @@ namespace DolceStar.Infrastructure.Services
                 }
                 product.Deleted = true;
                 product.DeletedBy = userId;
+                product.UpdatedAt = DateTime.Now;
                 product.DeletedAt = DateTime.Now;
                 _dbContext.Products.Update(product);
                 await _dbContext.SaveChangesAsync();
@@ -246,6 +259,18 @@ namespace DolceStar.Infrastructure.Services
             try
             {
                 return await _dbContext.AddOns.Where(x => !x.Deleted).ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public async Task<List<AddOn>> GetAllAddOnsAsync()
+        {
+            try
+            {
+                return await _dbContext.AddOns.ToListAsync();
             }
             catch (Exception ex)
             {

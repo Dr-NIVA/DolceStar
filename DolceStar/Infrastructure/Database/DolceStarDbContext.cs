@@ -10,6 +10,7 @@ namespace DolceStar.Infrastructure.Database
         public DbSet<AddOn> AddOns { get; set; }
         public DbSet<Configuration> Configuration { get; set; }
         public DbSet<Expense> Expenses { get; set; }
+        public DbSet<License> Licenses { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductCategory> ProductCategories { get; set; }
         public DbSet<Sale> Sales { get; set; }
