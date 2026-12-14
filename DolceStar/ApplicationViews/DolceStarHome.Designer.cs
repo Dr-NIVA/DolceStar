@@ -141,6 +141,7 @@
             btnHumanResources.TabIndex = 31;
             btnHumanResources.Text = "Recursos Humanos";
             btnHumanResources.UseVisualStyleBackColor = true;
+            btnHumanResources.Click += btnHumanResources_Click;
             // 
             // DolceStarHome
             // 

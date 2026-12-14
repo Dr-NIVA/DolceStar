@@ -21,9 +21,9 @@ namespace DolceStar.ApplicationViews.Users
             }
         }
 
-        private async void btnAceptar_Click(object sender, EventArgs e)
+        private async void btnAcept_Click(object sender, EventArgs e)
         {
-            btnAccept.Enabled = false;
+            btnAcept.Enabled = false;
             if (Validate())
             {
                 if (_isUpdate)
@@ -37,19 +37,19 @@ namespace DolceStar.ApplicationViews.Users
                         {
                             case -1: //UsernameBusy
                                 MessageBox.Show("Ya existe un usuario con ese nombre de usuario.\nEs necesario seleccionar otro usuario.", "Usuario ocupado", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                                btnAccept.Enabled = true;
+                                btnAcept.Enabled = true;
                                 txtUsername.Focus();
                                 return;
 
                             case -2: //CellphoneBusy
                                 MessageBox.Show("Ya existe un usuario con ese celular.\nSe recomienda revisar el número, si es correcto verifique si existe un usuario eliminado con ese mismo número.", "Celular ocupado", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                                btnAccept.Enabled = true;
+                                btnAcept.Enabled = true;
                                 txtCellphone.Focus();
                                 return;
 
                             case -3:
                                 MessageBox.Show("El usuario no se pudo modificar.\nIntente nuevamente.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                                btnAccept.Enabled = true;
+                                btnAcept.Enabled = true;
                                 return;
                         }
 
@@ -68,13 +68,13 @@ namespace DolceStar.ApplicationViews.Users
                         {
                             case -1: //UsernameBusy
                                 MessageBox.Show("Ya existe un usuario con ese nombre de usuario.\nEs necesario seleccionar otro usuario.", "Usuario ocupado", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                                btnAccept.Enabled = true;
+                                btnAcept.Enabled = true;
                                 txtUsername.Focus();
                                 return;
 
                             case -2: //CellphoneBusy
                                 MessageBox.Show("Ya existe un usuario con ese celular.\nSe recomienda revisar el número, si es correcto verifique si existe un usuario eliminado con ese mismo número.", "Celular ocupado", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                                btnAccept.Enabled = true;
+                                btnAcept.Enabled = true;
                                 txtCellphone.Focus();
                                 return;
                         }
@@ -92,7 +92,7 @@ namespace DolceStar.ApplicationViews.Users
             if (txtName.Text.Trim().Length == 0)
             {
                 MessageBox.Show("El campo nombre no puede estar vacío.", "Campo vacío", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtName.Focus();
                 return false;
             }
@@ -102,7 +102,7 @@ namespace DolceStar.ApplicationViews.Users
             if (txtCellphone.Text.Trim().Length == 0)
             {
                 MessageBox.Show("El campo celular no puede estar vacío.", "Campo vacío", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtCellphone.Focus();
                 return false;
             }
@@ -110,7 +110,7 @@ namespace DolceStar.ApplicationViews.Users
             if (!long.TryParse(txtCellphone.Text.Trim(), out aux))
             {
                 MessageBox.Show("El campo celular solo acepta valores numéricos.", "Dato incorrecto", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtCellphone.Focus();
                 return false;
             }
@@ -120,7 +120,7 @@ namespace DolceStar.ApplicationViews.Users
             if (string.IsNullOrEmpty(txtReferences.Text))
             {
                 MessageBox.Show("El campo referencia no puede estar vacío.", "Campo vacío", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtReferences.Focus();
             }
             _user.References = txtReferences.Text;
@@ -129,7 +129,7 @@ namespace DolceStar.ApplicationViews.Users
             if (txtUsername.Text.Trim().Length == 0)
             {
                 MessageBox.Show("El campo usuario no puede estar vacío.", "Campo vacío", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtUsername.Focus();
                 return false;
             }
@@ -139,14 +139,14 @@ namespace DolceStar.ApplicationViews.Users
             if (txtPassword.Text.Trim().Length == 0 || txtPasswordConfirm.Text.Trim().Length == 0)
             {
                 MessageBox.Show("Los campos de contraseña no pueden estar vacíos.", "Campo vacío", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtPassword.Focus();
                 return false;
             }
             if (!txtPassword.Text.Trim().Equals(txtPasswordConfirm.Text.Trim()))
             {
                 MessageBox.Show("Las contraseñas no coinciden.", "Contraseña no coincide", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                btnAccept.Enabled = true;
+                btnAcept.Enabled = true;
                 txtPassword.Focus();
                 return false;
             }
@@ -267,5 +267,7 @@ namespace DolceStar.ApplicationViews.Users
                 }
             }
         }
+
+        
     }
 }

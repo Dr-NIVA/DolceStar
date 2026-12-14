@@ -45,10 +45,9 @@
             label5 = new Label();
             groupBox3 = new GroupBox();
             chkAdmin = new CheckBox();
-            btnClean = new Button();
-            btnCancel = new Button();
-            btnAccept = new Button();
             btnActivate = new Button();
+            btnCancell = new Button();
+            btnAcept = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -62,7 +61,7 @@
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(txtName);
             groupBox1.Controls.Add(label1);
-            groupBox1.Font = new Font("Bodoni MT", 15.75F);
+            groupBox1.Font = new Font("Arial Rounded MT Bold", 15.75F);
             groupBox1.Location = new Point(12, 78);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(704, 196);
@@ -86,7 +85,7 @@
             // 
             // label4
             // 
-            label4.BackColor = Color.Lime;
+            label4.BackColor = Color.Khaki;
             label4.Font = new Font("Bodoni MT", 15.75F);
             label4.Location = new Point(6, 107);
             label4.Name = "label4";
@@ -109,7 +108,7 @@
             // 
             // label3
             // 
-            label3.BackColor = Color.Lime;
+            label3.BackColor = Color.Khaki;
             label3.Font = new Font("Bodoni MT", 15.75F);
             label3.Location = new Point(6, 68);
             label3.Name = "label3";
@@ -133,7 +132,7 @@
             // 
             // label1
             // 
-            label1.BackColor = Color.Lime;
+            label1.BackColor = Color.Khaki;
             label1.Font = new Font("Bodoni MT", 15.75F);
             label1.Location = new Point(6, 29);
             label1.Name = "label1";
@@ -144,7 +143,7 @@
             // 
             // lblTitle
             // 
-            lblTitle.BackColor = Color.Gold;
+            lblTitle.BackColor = Color.Goldenrod;
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Bodoni MT", 24F);
             lblTitle.Location = new Point(0, 0);
@@ -162,7 +161,7 @@
             groupBox2.Controls.Add(label6);
             groupBox2.Controls.Add(txtUsername);
             groupBox2.Controls.Add(label5);
-            groupBox2.Font = new Font("Bodoni MT", 15.75F);
+            groupBox2.Font = new Font("Arial Rounded MT Bold", 15.75F);
             groupBox2.Location = new Point(12, 280);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(704, 159);
@@ -184,7 +183,7 @@
             // 
             // label7
             // 
-            label7.BackColor = Color.Lime;
+            label7.BackColor = Color.Khaki;
             label7.Font = new Font("Bodoni MT", 15.75F);
             label7.Location = new Point(6, 114);
             label7.Name = "label7";
@@ -208,7 +207,7 @@
             // 
             // label6
             // 
-            label6.BackColor = Color.Lime;
+            label6.BackColor = Color.Khaki;
             label6.Font = new Font("Bodoni MT", 15.75F);
             label6.Location = new Point(6, 75);
             label6.Name = "label6";
@@ -232,7 +231,7 @@
             // 
             // label5
             // 
-            label5.BackColor = Color.Lime;
+            label5.BackColor = Color.Khaki;
             label5.Font = new Font("Bodoni MT", 15.75F);
             label5.Location = new Point(6, 35);
             label5.Name = "label5";
@@ -244,7 +243,7 @@
             // groupBox3
             // 
             groupBox3.Controls.Add(chkAdmin);
-            groupBox3.Font = new Font("Bodoni MT", 15.75F);
+            groupBox3.Font = new Font("Arial Rounded MT Bold", 15.75F);
             groupBox3.Location = new Point(12, 445);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(704, 83);
@@ -254,7 +253,7 @@
             // 
             // chkAdmin
             // 
-            chkAdmin.BackColor = Color.Lime;
+            chkAdmin.BackColor = Color.Khaki;
             chkAdmin.Location = new Point(24, 32);
             chkAdmin.Name = "chkAdmin";
             chkAdmin.Size = new Size(160, 30);
@@ -262,58 +261,13 @@
             chkAdmin.Text = "Administrador";
             chkAdmin.UseVisualStyleBackColor = false;
             // 
-            // btnClean
-            // 
-            btnClean.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnClean.FlatAppearance.BorderColor = Color.Fuchsia;
-            btnClean.FlatAppearance.BorderSize = 2;
-            btnClean.FlatStyle = FlatStyle.Flat;
-            btnClean.Font = new Font("Bodoni MT", 15.75F);
-            btnClean.Location = new Point(401, 540);
-            btnClean.Name = "btnClean";
-            btnClean.Size = new Size(101, 40);
-            btnClean.TabIndex = 20;
-            btnClean.Text = "Limpiar";
-            btnClean.UseVisualStyleBackColor = true;
-            btnClean.Click += btnClean_Click;
-            // 
-            // btnCancel
-            // 
-            btnCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnCancel.FlatAppearance.BorderColor = Color.Red;
-            btnCancel.FlatAppearance.BorderSize = 2;
-            btnCancel.FlatStyle = FlatStyle.Flat;
-            btnCancel.Font = new Font("Bodoni MT", 15.75F);
-            btnCancel.Location = new Point(508, 540);
-            btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(101, 40);
-            btnCancel.TabIndex = 19;
-            btnCancel.Text = "Cancelar";
-            btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click;
-            // 
-            // btnAccept
-            // 
-            btnAccept.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnAccept.FlatAppearance.BorderColor = Color.Cyan;
-            btnAccept.FlatAppearance.BorderSize = 2;
-            btnAccept.FlatStyle = FlatStyle.Flat;
-            btnAccept.Font = new Font("Bodoni MT", 15.75F);
-            btnAccept.Location = new Point(615, 540);
-            btnAccept.Name = "btnAccept";
-            btnAccept.Size = new Size(101, 40);
-            btnAccept.TabIndex = 18;
-            btnAccept.Text = "Aceptar";
-            btnAccept.UseVisualStyleBackColor = true;
-            btnAccept.Click += btnAceptar_Click;
-            // 
             // btnActivate
             // 
             btnActivate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnActivate.FlatAppearance.BorderColor = Color.Lime;
             btnActivate.FlatAppearance.BorderSize = 2;
             btnActivate.FlatStyle = FlatStyle.Flat;
-            btnActivate.Font = new Font("Bodoni MT", 15.75F);
+            btnActivate.Font = new Font("Arial Rounded MT Bold", 15.75F);
             btnActivate.Location = new Point(12, 540);
             btnActivate.Name = "btnActivate";
             btnActivate.Size = new Size(249, 40);
@@ -323,16 +277,42 @@
             btnActivate.Visible = false;
             btnActivate.Click += btnActivate_Click;
             // 
+            // btnCancell
+            // 
+            btnCancell.FlatAppearance.BorderColor = Color.OrangeRed;
+            btnCancell.FlatAppearance.BorderSize = 2;
+            btnCancell.FlatStyle = FlatStyle.Flat;
+            btnCancell.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            btnCancell.Location = new Point(438, 540);
+            btnCancell.Name = "btnCancell";
+            btnCancell.Size = new Size(136, 40);
+            btnCancell.TabIndex = 27;
+            btnCancell.Text = "Cancelar";
+            btnCancell.UseVisualStyleBackColor = true;
+            // 
+            // btnAcept
+            // 
+            btnAcept.FlatAppearance.BorderColor = Color.GreenYellow;
+            btnAcept.FlatAppearance.BorderSize = 2;
+            btnAcept.FlatStyle = FlatStyle.Flat;
+            btnAcept.Font = new Font("Arial Rounded MT Bold", 15.75F);
+            btnAcept.Location = new Point(580, 540);
+            btnAcept.Name = "btnAcept";
+            btnAcept.Size = new Size(136, 40);
+            btnAcept.TabIndex = 26;
+            btnAcept.Text = "Aceptar";
+            btnAcept.UseVisualStyleBackColor = true;
+            btnAcept.Click += btnAcept_Click;
+            // 
             // UserForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
             ClientSize = new Size(728, 592);
+            Controls.Add(btnCancell);
+            Controls.Add(btnAcept);
             Controls.Add(btnActivate);
-            Controls.Add(btnClean);
-            Controls.Add(btnCancel);
-            Controls.Add(btnAccept);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(lblTitle);
@@ -369,9 +349,8 @@
         private Label label7;
         private GroupBox groupBox3;
         private CheckBox chkAdmin;
-        private Button btnClean;
-        private Button btnCancel;
-        private Button btnAccept;
         private Button btnActivate;
+        private Button btnCancell;
+        private Button btnAcept;
     }
 }

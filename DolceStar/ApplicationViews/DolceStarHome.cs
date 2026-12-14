@@ -56,5 +56,10 @@ namespace DolceStar.ApplicationViews
                 MessageBox.Show("No tienes permisos para acceder a esta sección.", "Acceso denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void btnHumanResources_Click(object sender, EventArgs e)
+        {
+            new UserManager(_user.Id).ShowDialog();
+        }
     }
 }
